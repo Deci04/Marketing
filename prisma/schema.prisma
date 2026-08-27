@@ -58,17 +58,18 @@ model Workspace {
   googleLinks          GoogleCalendarLink[]
   socialAccounts       SocialAccount[]
   diaryEntries         DiaryEntry[]
+  debateTopics         DebateTopic[]
 }
 
 model User {
-  id                  String            @id @default(cuid())
+  id                  String             @id @default(cuid())
   name                String?
-  email               String            @unique
+  email               String             @unique
   image               String?
-  isAdmin             Boolean           @default(false)
-  createdAt           DateTime          @default(now())
+  isAdmin             Boolean            @default(false)
+  createdAt           DateTime           @default(now())
   notificationsSeenAt DateTime? // ultimo momento in cui ha aperto il feed notifiche
-  telegramChatId      String?           @unique // chat Telegram collegata (filoni T/N)
+  telegramChatId      String?            @unique // chat Telegram collegata (filoni T/N)
   telegramLinkCode    String? // codice temporaneo di collegamento
   memberships         Membership[]
   accounts            Account[]
@@ -485,4 +486,17 @@ model DriveConfig {
   rawBrollFolderId String?
   editatiFolderId  String?
   updatedAt        DateTime @updatedAt
+}
+
+// --- Dibattitino: ruota degli argomenti da dibattere ---
+
+model DebateTopic {
+  id          String    @id @default(cuid())
+  workspaceId String
+  text        String
+  createdAt   DateTime  @default(now())
+  extractedAt DateTime? // null = ancora nella ruota; valorizzato = uscito all'estrazione
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, extractedAt])
 }

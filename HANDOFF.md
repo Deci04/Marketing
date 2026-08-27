@@ -65,6 +65,7 @@ Comandi: `npm run dev` (3000) · `npm run build` · `npm test` (Vitest) · `npx 
 - **PWA installabile** (manifest + icone dal logo brand + service worker).
 - **Notifiche push** sul dispositivo (web-push/VAPID) — testate su iOS. Home **"Da fare adesso"** riscritta: per-blocco, max 2 item, tono neutro, si azzera con "Ho consegnato". Promemoria giornaliero via cron `/api/cron/block-reminders` (07:00 UTC).
 - **UI**: sidebar sticky, navigazione più rapida (`staleTimes`).
+- **Dibattitino** (`/dibattitino`): ruota degli argomenti da dibattere — si aggiungono (anche incollando una lista), la ruota gira e l'estratto esce dalla ruota; si può rimettere dentro o ricominciare il giro. Modello `DebateTopic`, spec in `docs/superpowers/specs/2026-08-27-dibattitino-ruota-argomenti-design.md`. ⚠️ la migration va applicata a mano (`npx prisma migrate deploy`): il build Vercel non la lancia.
 - **Telegram rimosso** (notifiche + intake diario + link UI); colonne DB Telegram lasciate vestigiali.
 - Toast a tema, Archivio ordinabile.
 

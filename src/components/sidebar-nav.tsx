@@ -8,6 +8,7 @@ import {
   SquaresFour,
   ChartLineUp,
   NotePencil,
+  Confetti,
 } from "@phosphor-icons/react";
 
 export const NAV = [
@@ -16,6 +17,7 @@ export const NAV = [
   { href: "/contenuti", label: "Contenuti", Icon: SquaresFour },
   { href: "/kpi", label: "KPI", Icon: ChartLineUp },
   { href: "/diario", label: "Diario", Icon: NotePencil },
+  { href: "/dibattitino", label: "Dibattitino", Icon: Confetti },
 ];
 
 export function SidebarNav() {
